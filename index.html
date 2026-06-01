@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHalo | Segurança, Autonomia e Inclusão</title>
+    <style>
+        /* --- IDENTIDADE VISUAL & PALETA DE CORES --- */
+        :root {
+            --azul-escuro: #0f2b46;   /* Confiança, robustez e tecnologia */
+            --azul-claro: #1d72b8;    /* Acessibilidade e conectividade */
+            --azul-suave: #eef5fa;    /* Fundos limpos e confortáveis */
+            --vermelho-sos: #e53935;   /* Cor do Botão Físico de Emergência */
+            --texto-escuro: #333333;  /* Leitura clara e inclusiva */
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--azul-suave);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        /* Logo Baseado na Identidade do PDF */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border: 4px solid var(--azul-claro);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: var(--vermelho-sos);
+            border-radius: 50%;
+        }
+
+        .logo-text span {
+            color: var(--azul-claro);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--azul-escuro);
+            font-weight: 600;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--azul-claro);
+        }
+
+        .btn-comprar-nav {
+            background-color: var(--azul-claro);
+            color: var(--branco);
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .btn-comprar-nav:hover {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, #163e65 100%);
+            color: var(--branco);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background-color: var(--vermelho-sos);
+            color: var(--branco);
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+            transition: transform 0.2s, background-color 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background-color: #c62828;
+            transform: translateY(-2px);
+        }
+
+        /* --- SOBRE O PRODUTO --- */
+        .sobre {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--azul-escuro);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--azul-claro);
+            margin: 10px auto 0;
+            border-radius: 20px;
+        }
+
+        .grid-sobre {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-sobre {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 5px solid var(--azul-claro);
+        }
+
+        .card-sobre h3 {
+            color: var(--azul-escuro);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* --- ÁREA DE COMPRA DO BRACELETE --- */
+        .compra-bracelete {
+            background-color: var(--branco);
+            padding: 60px 20px;
+            margin: 40px 0;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+        }
+
+        .box-compra {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px solid var(--azul-suave);
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            background-color: var(--branco);
+        }
+
+        .produto-imagem-ficticia {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            height: 280px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 1px dashed var(--azul-claro);
+        }
+
+        .circulo-bracelete-ficticio {
+            width: 140px;
+            height: 140px;
+            border: 18px solid var(--azul-escuro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        .botao-sos-ficticio {
+            width: 28px;
+            height: 28px;
+            background-color: var(--vermelho-sos);
+            border-radius: 50%;
+            position: absolute;
+            left: -10px;
+            box-shadow: 0 0 8px rgba(229,57,53,0.6);
+        }
+
+        .produto-info {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .tag-produto {
+            background-color: var(--azul-suave);
+            color: var(--azul-claro);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .preco-principal {
+            font-size: 38px;
+            color: var(--azul-escuro);
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .preco-principal span {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .lista-recursos {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .lista-recursos li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .lista-recursos li::before {
+            content: '✓';
+            color: var(--azul-claro);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- SEÇÃO DE PLANOS E ASSINATURAS --- */
+        .assinaturas {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .grid-planos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card-plano {
+            background-color: var(--branco);
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-plano:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-claro);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-plano.destaque {
+            border-color: var(--azul-claro);
+            position: relative;
+            background-color: #fbfdff;
+        }
+
+        .tag-destaque {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--azul-claro);
+            color: var(--branco);
+            padding: 3px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nome-plano {
+            font-size: 20px;
+            color: var(--azul-escuro);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .preco-plano {
+            font-size: 32px;
+            color: var(--azul-escuro);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .preco-plano span {
+            font-size: 14px;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .recursos-plano {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .recursos-plano li {
+            margin-bottom: 8px;
+            color: #555;
+            border-bottom: 1px solid #f0f4f8;
+            padding-bottom: 6px;
+        }
+
+        .btn-assinar {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-assinar:hover {
+            background-color: var(--azul-claro);
+        }
+
+        .btn-assinar.destaque-btn {
+            background-color: var(--azul-claro);
+        }
+        .btn-assinar.destaque-btn:hover {
+            background-color: var(--azul-escuro);
+        }
+
+        /* --- FOOTER SIMULADO --- */
+        footer {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer p {
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .aviso-ficticio {
+            background-color: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 15px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        /* Modal fictício de compra */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .modal-content {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 24px; cursor: pointer; color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-icon"></div>
+                <div class="logo-text">Safe<span>Halo</span></div>
+            </div>
+            <nav>
+                <a href="#sobre">Sobre</a>
+                <a href="#comprar">O Bracelete</a>
+                <a href="#planos">Planos</a>
+                <a href="#comprar" class="btn-comprar-nav">Adquirir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Mais Segurança, Autonomia e Inclusão</h1>
+            <p>Um bracelete inteligente e totalmente discreto, desenvolvido sob medida para pessoas com deficiência visual e Transtorno do Espectro Autista (TEA).</p>
+            <a href="#comprar" class="cta-btn">Adquira o Seu Agora</a>
+        </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+        <h2 class="section-title">Por que escolher o SafeHalo?</h2>
+        <div class="grid-sobre">
+            <div class="card-sobre">
+                <h3>Independência com Monitoramento</h3>
+                <p>Permite que o usuário tenha maior independência em sua rotina diária no ambiente público, sem a necessidade de intervenção visível constante.</p>
+            </div>
+            <div class="card-sobre">
+                <h3>Foco em Situações de Crise</h3>
+                <p>Desenhado especificamente para momentos de alta estimulação ou desorientação espacial, onde o uso de um smartphone se torna inviável ou complexo.</p>
+            </div>
+            <div class="card-sobre">
+                <h3>Design Inclusivo e Discreto</h3>
+                <p>Evita qualquer tipo de estigma ou identificação visual agressiva. Confortável para uso diário contínuo e integrado às necessidades sensoriais.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="compra-bracelete" id="comprar">
+        <h2 class="section-title">Adquira o seu Bracelete SafeHalo</h2>
+        <div class="box-compra">
+            <div class="produto-imagem-ficticia">
+                <div class="circulo-bracelete-ficticio">
+                    <div class="botao-sos-ficticio"></div>
+                </div>
+                <p style="margin-top:20px; font-weight:bold; color:var(--azul-escuro);">Bracelete Inteligente SafeHalo</p>
+                <span style="font-size:11px; color:#777;">[Demonstração Ilustrativa do MVP]</span>
+            </div>
+            <div class="produto-info">
+                <span class="tag-produto">Hardware / Dispositivo Físico</span>
+                <h2>Bracelete SafeHalo MVP</h2>
+                <p style="margin: 10px 0 20px; color:#555;">Equipado com botão de emergência físico integrado, módulo GPS ativo de alta precisão e sistema interno de vibração para orientação inteligente do usuário.</p>
+                
+                <div class="preco-principal">
+                    R$ 149,50 <span>Adquira o hardware</span>
+                </div>
+
+                <ul class="lista-recursos">
+                    <li>Botão SOS Físico de Acionamento Imediato</li>
+                    <li>Rastreamento Ativo via GPS de alta precisão</li>
+                    <li>Notificação instantânea em menos de 30s</li>
+                    <li>Acabamento em material suave e antialérgico</li>
+                </ul>
+
+                <button class="cta-btn" style="width: 100%; border:none;" onclick="abrirModal('Bracelete SafeHalo', 'R$ 149,50')">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="assinaturas" id="planos">
+        <h2 class="section-title">Escolha o Plano de Conectividade</h2>
+        <p style="text-align: center; margin-top: -20px; margin-bottom: 40px; color:#666;">Selecione o plano ideal para manter o bracelete sempre conectado ao aplicativo do cuidador.</p>
+        
+        <div class="grid-planos">
+            <div class="card-plano">
+                <div>
+                    <div class="nome-plano">Plano Gratuito</div>
+                    <div class="preco-plano">R$ 0,00<span>/mês</span></div>
+                    <ul class="recursos-plano">
+                        <li>✓ Alerta de Emergência SOS</li>
+                        <li>✓ 1 Cuidador Vinculado</li>
+                        <li>✓ Histórico de Alertas Básico</li>
+                        <li>⚠️ Conectividade Local / Wi-Fi</li>
+                    </ul>
+                </div>
+                <button class="btn-assinar" onclick="abrirModal('Plano Gratuito', 'R$ 0,00/mês')">Selecionar</button>
+            </div>
+
+            <div class="card-plano">
+                <div>
+                    <div class="nome-plano">Plano Essencial</div>
+                    <div class="preco-plano">R$ 15,00<span>/mês</span></div>
+                    <ul class="recursos-plano">
+                        <li>✓ Rastreamento GPS Ativo</li>
+                        <li>✓ Notificação para até 2 Familiares</li>
+                        <li>✓ Alerta de Bateria do Bracelete</li>
+                        <li>✓ Tempo de Resposta de até 30s</li>
+                    </ul>
+                </div>
+                <button class="btn-assinar" onclick="abrirModal('Plano Essencial', 'R$ 15,00/mês')">Selecionar</button>
+            </div>
+
+            <div class="card-plano destaque">
+                <div class="tag-destaque">Mais Recomendado</div>
+                <div>
+                    <div class="nome-plano">Plano Seguro</div>
+                    <div class="preco-plano">R$ 20,00<span>/mês</span></div>
+                    <ul class="recursos-plano">
+                        <li>✓ Recursos do Plano Essencial</li>
+                        <li>✓ **Geofencing** (Cerca Dinâmica)</li>
+                        <li>✓ Alerta de Desvio de Rota Imediato</li>
+                        <li>✓ Até 4 Cuidadores em Rede Dinâmica</li>
+                    </ul>
+                </div>
+                <button class="btn-assinar destaque-btn" onclick="abrirModal('Plano Seguro (Recomendado)', 'R$ 20,00/mês')">Selecionar</button>
+            </div>
+
+            <div class="card-plano">
+                <div>
+                    <div class="nome-plano">Plano Premium</div>
+                    <div class="preco-plano">R$ 25,00<span>/mês</span></div>
+                    <ul class="recursos-plano">
+                        <li>✓ Integração Completa Multicuidadores</li>
+                        <li>✓ Cerca Geográfica Dinâmica Ilimitada</li>
+                        <li>✓ Vibração de Orientação Avançada</li>
+                        <li>✓ Suporte Prioritário para Emergências</li>
+                    </ul>
+                </div>
+                <button class="btn-assinar" onclick="abrirModal('Plano Premium', 'R$ 25,00/mês')">Selecionar</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SafeHalo Tecnologia Assistiva. Todos os direitos reservados de forma simulada.</p>
+        <p>Desenvolvido focado nas diretrizes da Lei Brasileira de Inclusão da Pessoa com Deficiência.</p>
+        <div class="aviso-ficticio">
+            🚨 ATENÇÃO: Este é um ambiente fictício para simulação de compra e validação de MVP. Nenhuma transação real será efetuada.
+        </div>
+    </footer>
+
+    <div class="modal" id="modalCompra">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+            <h2 style="color: var(--azul-claro); margin-bottom: 15px;">Simulação de Pedido</h2>
+            <p>Você selecionou o item:</p>
+            <p id="modalItemNome" style="font-weight: bold; font-size: 20px; margin: 10px 0; color: var(--azul-escuro);"></p>
+            <p>Valor total simulado: <span id="modalItemPreco" style="font-weight: bold; color: var(--vermelho-sos);"></span></p>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Esta é uma simulação de compra fictícia para testes de usabilidade e interesse do consumidor no produto.</p>
+            <button class="cta-btn" style="border: none;" onclick="confirmarSimulacao()">Confirmar Interesse Simulado</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(nome, preco) {
+            document.getElementById('modalItemNome').innerText = nome;
+            document.getElementById('modalItemPreco').innerText = preco;
+            document.getElementById('modalCompra').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalCompra').style.display = 'none';
+        }
+
+        function confirmarSimulacao() {
+            alert('Obrigado pelo seu feedback! Seu interesse foi registrado com sucesso em nosso banco de dados fictício do MVP.');
+            fecharModal();
+        }
+
+        // Fechar se o usuário clicar fora da caixa do modal
+        window.onclick = function(event) {
+            var modal = document.getElementById('modalCompra');
+            if (event.target == modal) {
+                fecharModal();
+            }
+        }
+    </script>
+</body>
+</html>
